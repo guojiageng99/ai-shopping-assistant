@@ -1,0 +1,2 @@
+package cn.net.susan.sra.router;import org.junit.jupiter.api.Test;import static org.assertj.core.api.Assertions.assertThat;
+class EmbeddingIntentRouterTest{@Test void routesToolAndFallsBackOnAmbiguity(){var p=new IntentRouterProperties();p.setLowConfidenceThreshold(.2);var r=new EmbeddingIntentRouter(p);assertThat(r.decide("请查看我的购物车").routeType()).isEqualTo(RouteType.TOOL);p.setAmbiguousMargin(1);assertThat(r.decide("你好").routeType()).isEqualTo(RouteType.CHAT);}}

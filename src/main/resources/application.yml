@@ -23,6 +23,12 @@ spring:
       password: ${SRA_REDIS_PASSWORD:}
       database: ${SRA_REDIS_DATABASE:2}
 sra:
+  ai:
+    router:
+      enabled: ${SRA_ROUTER_ENABLED:true}
+      low-confidence-threshold: ${SRA_ROUTER_LOW_CONFIDENCE:0.33}
+      ambiguous-margin: ${SRA_ROUTER_AMBIGUOUS_MARGIN:0.05}
+      max-message-chars: 200
   product-service:
     url: ${SRA_PRODUCT_SERVICE_URL:http://localhost:8023}
   ingestion:
