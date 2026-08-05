@@ -5,3 +5,20 @@ spring:
     name: smart-recommendation-assistant
   thymeleaf:
     cache: false
+  datasource:
+    url: ${SRA_POSTGRES_URL:jdbc:postgresql://localhost:5432/sra_vector_store}
+    username: ${SRA_POSTGRES_USERNAME:postgres}
+    password: ${POSTGRES_PASSWORD:123456}
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+sra:
+  product-service:
+    url: ${SRA_PRODUCT_SERVICE_URL:http://localhost:8023}
+  ingestion:
+    enabled: ${SRA_INGESTION_ENABLED:false}
+    cron: ${SRA_INGESTION_CRON:0 0 2 * * *}
