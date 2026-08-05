@@ -1,0 +1,3 @@
+package cn.net.susan.sra.workflow;
+import org.springframework.stereotype.Service;import java.util.Map;
+@Service public class ConversationWorkflowService {public WorkflowState start(String workflow,String message){WorkflowState state=new WorkflowState();state.values().put("workflow",workflow);state.values().put("message",message);dispatch(state);return state;}public WorkflowState resume(WorkflowState state){dispatch(state);return state;}private void dispatch(WorkflowState state){String flow=String.valueOf(state.values().getOrDefault("workflow","chat"));String next=switch(flow){case "order"->"ORDER_VALIDATE";case "after-sale"->"AFTER_SALE_RULE";case "review"->"REVIEW_SUBMIT";default->"END";};state.currentNode(next);}}
