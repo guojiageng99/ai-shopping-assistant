@@ -13,8 +13,9 @@ public class AssistantController {
     private final CartCommandRouter cartCommandRouter;
     private final ChatHistoryService chatHistoryService;
     private final OrderCommandRouter orderCommandRouter;
-    public AssistantController(ShoppingAssistantService chatService, RecommendationService recommendationService, CartCommandRouter cartCommandRouter, ChatHistoryService chatHistoryService, OrderCommandRouter orderCommandRouter) {
-        this.chatService = chatService; this.recommendationService = recommendationService; this.cartCommandRouter = cartCommandRouter; this.chatHistoryService = chatHistoryService; this.orderCommandRouter=orderCommandRouter;
+    private final PaymentCommandRouter paymentCommandRouter;
+    public AssistantController(ShoppingAssistantService chatService, RecommendationService recommendationService, CartCommandRouter cartCommandRouter, ChatHistoryService chatHistoryService, OrderCommandRouter orderCommandRouter, PaymentCommandRouter paymentCommandRouter) {
+        this.chatService = chatService; this.recommendationService = recommendationService; this.cartCommandRouter = cartCommandRouter; this.chatHistoryService = chatHistoryService; this.orderCommandRouter=orderCommandRouter;this.paymentCommandRouter=paymentCommandRouter;
     }
     @PostMapping("/chat") public ResponseEntity<ChatResponse> chat(@Valid @RequestBody ChatRequest request) {
         var products = recommendationService.recommend(new RecommendationRequest(request.message())).items();
@@ -22,6 +23,8 @@ public class AssistantController {
         if (cartAnswer != null) { chatHistoryService.append(1L,"user",request.message()); chatHistoryService.append(1L,"assistant",cartAnswer); return ResponseEntity.ok(new ChatResponse(cartAnswer, List.of())); }
         String orderAnswer=orderCommandRouter.handle(request.message());
         if(orderAnswer!=null){chatHistoryService.append(1L,"user",request.message());chatHistoryService.append(1L,"assistant",orderAnswer);return ResponseEntity.ok(new ChatResponse(orderAnswer,List.of()));}
+        String paymentAnswer=paymentCommandRouter.handle(request.message());
+        if(paymentAnswer!=null){chatHistoryService.append(1L,"user",request.message());chatHistoryService.append(1L,"assistant",paymentAnswer);return ResponseEntity.ok(new ChatResponse(paymentAnswer,List.of()));}
         String answer = products.isEmpty() ? chatService.chat(request) : "我为你挑选了以下商品，供你参考：";
         chatHistoryService.append(1L,"user",request.message()); chatHistoryService.append(1L,"assistant",answer); return ResponseEntity.ok(new ChatResponse(answer, products));
     }
