@@ -24,12 +24,14 @@ public class CartService {
     }
     public synchronized OperationResult updateQuantity(Long userId, Long cartItemId, int quantity) {
         if (quantity < 1) return OperationResult.fail("INVALID_QUANTITY", "商品数量必须大于 0");
-        List<CartItem> items = carts.getOrDefault(userId, List.of());
+        List<CartItem> items = carts.get(userId);
+        if (items == null) return OperationResult.fail("CART_ITEM_NOT_FOUND", "未找到该购物车条目");
         for (int index = 0; index < items.size(); index++) if (items.get(index).cartItemId().equals(cartItemId)) { CartItem item = items.get(index); items.set(index, new CartItem(item.cartItemId(), item.productId(), item.title(), item.price(), quantity)); return OperationResult.ok("购物车数量已更新"); }
         return OperationResult.fail("CART_ITEM_NOT_FOUND", "未找到该购物车条目");
     }
     public synchronized OperationResult delete(Long userId, Long cartItemId) {
-        List<CartItem> items = carts.getOrDefault(userId, List.of());
+        List<CartItem> items = carts.get(userId);
+        if (items == null) return OperationResult.fail("CART_ITEM_NOT_FOUND", "未找到该购物车条目");
         return items.removeIf(item -> item.cartItemId().equals(cartItemId)) ? OperationResult.ok("已从购物车删除") : OperationResult.fail("CART_ITEM_NOT_FOUND", "未找到该购物车条目");
     }
     public synchronized OperationResult clear(Long userId) { carts.remove(userId); return OperationResult.ok("购物车已清空"); }
