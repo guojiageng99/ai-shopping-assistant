@@ -6,6 +6,7 @@ public class PageController {
     @GetMapping({"/", "/home"}) public String home() { return "home"; }
     @GetMapping("/chat") public String chat() { return "chat"; }
     @GetMapping("/orders") public String orders() { return "orders"; }
+    @GetMapping("/orders/detail") public String orderDetail() { return "order-detail"; }
     @GetMapping("/cart") public String cart() { return "cart"; }
     @GetMapping("/pay") public String pay() { return "pay"; }
     @GetMapping("/favorites") public String favorites() { return "favorites"; }

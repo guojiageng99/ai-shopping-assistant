@@ -11,15 +11,16 @@ public class AssistantController {
     private final ShoppingAssistantService chatService;
     private final RecommendationService recommendationService;
     private final CartCommandRouter cartCommandRouter;
-    public AssistantController(ShoppingAssistantService chatService, RecommendationService recommendationService, CartCommandRouter cartCommandRouter) {
-        this.chatService = chatService; this.recommendationService = recommendationService; this.cartCommandRouter = cartCommandRouter;
+    private final ChatHistoryService chatHistoryService;
+    public AssistantController(ShoppingAssistantService chatService, RecommendationService recommendationService, CartCommandRouter cartCommandRouter, ChatHistoryService chatHistoryService) {
+        this.chatService = chatService; this.recommendationService = recommendationService; this.cartCommandRouter = cartCommandRouter; this.chatHistoryService = chatHistoryService;
     }
     @PostMapping("/chat") public ResponseEntity<ChatResponse> chat(@Valid @RequestBody ChatRequest request) {
         var products = recommendationService.recommend(new RecommendationRequest(request.message())).items();
         String cartAnswer = cartCommandRouter.handle(request.message(), products);
-        if (cartAnswer != null) return ResponseEntity.ok(new ChatResponse(cartAnswer, List.of()));
+        if (cartAnswer != null) { chatHistoryService.append(1L,"user",request.message()); chatHistoryService.append(1L,"assistant",cartAnswer); return ResponseEntity.ok(new ChatResponse(cartAnswer, List.of())); }
         String answer = products.isEmpty() ? chatService.chat(request) : "我为你挑选了以下商品，供你参考：";
-        return ResponseEntity.ok(new ChatResponse(answer, products));
+        chatHistoryService.append(1L,"user",request.message()); chatHistoryService.append(1L,"assistant",answer); return ResponseEntity.ok(new ChatResponse(answer, products));
     }
     @PostMapping("/recommendations") public ResponseEntity<RecommendationResponse> recommend(@RequestBody RecommendationRequest request) { return ResponseEntity.ok(recommendationService.recommend(request)); }
     @GetMapping("/recommendations/daily") public ResponseEntity<RecommendationResponse> daily() { return ResponseEntity.ok(recommendationService.getDailyPicks()); }

@@ -1,0 +1,3 @@
+package cn.net.susan.sra.web;
+import cn.net.susan.sra.domain.ChatHistoryEntry; import cn.net.susan.sra.service.ChatHistoryService; import org.springframework.web.bind.annotation.*; import java.util.List;
+@RestController @RequestMapping("/api/assistant/history") public class ChatHistoryController {private final ChatHistoryService service;public ChatHistoryController(ChatHistoryService service){this.service=service;}@GetMapping public List<ChatHistoryEntry> get(){return service.get(1L);}@PostMapping public void append(@RequestBody ChatHistoryEntry entry){service.append(1L,entry.role(),entry.content());}}

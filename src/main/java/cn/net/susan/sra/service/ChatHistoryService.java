@@ -1,0 +1,3 @@
+package cn.net.susan.sra.service;
+import cn.net.susan.sra.domain.ChatHistoryEntry; import org.springframework.stereotype.Service; import java.time.Instant; import java.util.*; import java.util.concurrent.ConcurrentHashMap;
+@Service public class ChatHistoryService { private final Map<Long,List<ChatHistoryEntry>> data=new ConcurrentHashMap<>(); public void append(Long userId,String role,String content){data.computeIfAbsent(userId,k->new ArrayList<>()).add(new ChatHistoryEntry(role,content,Instant.now()));} public List<ChatHistoryEntry> get(Long userId){return List.copyOf(data.getOrDefault(userId,List.of()));} }
