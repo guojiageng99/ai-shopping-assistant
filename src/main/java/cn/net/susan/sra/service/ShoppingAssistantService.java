@@ -3,7 +3,9 @@ import cn.net.susan.sra.domain.ChatRequest;
 import org.springframework.stereotype.Service;
 @Service
 public class ShoppingAssistantService {
+    private final ShoppingAgentService agent;
+    public ShoppingAssistantService(ShoppingAgentService agent) { this.agent = agent; }
     public String chat(ChatRequest request) {
-        return "智能推荐助手暂未接入大模型，当前收到的问题是：" + request.message();
+        return agent.chat(request);
     }
 }

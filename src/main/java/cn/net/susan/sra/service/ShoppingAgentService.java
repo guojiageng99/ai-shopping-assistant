@@ -1,0 +1,3 @@
+package cn.net.susan.sra.service;
+import cn.net.susan.sra.domain.ChatRequest;import org.springframework.stereotype.Service;
+@Service public class ShoppingAgentService {private final PromptService prompts;private final RagService rag;private final ChatHistoryService history;public ShoppingAgentService(PromptService prompts,RagService rag,ChatHistoryService history){this.prompts=prompts;this.rag=rag;this.history=history;}public String chat(ChatRequest request){String message=request.message();String prompt=prompts.buildShoppingPrompt(message);if(prompts.isToolIntent(message))return prompt+"\n我会先确认相关订单或业务操作，再执行工具。";var products=rag.retrieveTopProductNames(message,3);return prompt+"\n可参考商品："+String.join("、",products);}}
