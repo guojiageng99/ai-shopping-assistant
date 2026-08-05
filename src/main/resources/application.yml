@@ -16,9 +16,41 @@ spring:
         index-type: HNSW
         distance-type: COSINE_DISTANCE
         dimensions: 1536
+  data:
+    redis:
+      host: ${SRA_REDIS_HOST:localhost}
+      port: ${SRA_REDIS_PORT:6379}
+      password: ${SRA_REDIS_PASSWORD:}
+      database: ${SRA_REDIS_DATABASE:2}
 sra:
   product-service:
     url: ${SRA_PRODUCT_SERVICE_URL:http://localhost:8023}
   ingestion:
     enabled: ${SRA_INGESTION_ENABLED:false}
     cron: ${SRA_INGESTION_CRON:0 0 2 * * *}
+  recommendation:
+    refresh-enabled: ${SRA_RECOMMENDATION_REFRESH_ENABLED:false}
+    refresh-cron: ${SRA_RECOMMENDATION_REFRESH_CRON:0 0/30 * * * *}
+    default:
+      daily-picks:
+        - productId: P1001
+          title: 智能人体工学椅
+          reason: 久坐办公必备，保护腰椎，提升工作效率
+          price: 1299.00
+          inStock: true
+        - productId: P1002
+          title: 无线降噪耳机
+          reason: 沉浸式听觉体验，远离喧嚣，专注自我
+          price: 899.00
+          inStock: true
+      personalized:
+        - productId: P2001
+          title: 4K 高清显示器
+          reason: 超清画质，设计编程两相宜
+          price: 2499.00
+          inStock: true
+        - productId: P2002
+          title: Type-C 扩展坞
+          reason: 一站式解决接口不足，办公更便捷
+          price: 199.00
+          inStock: true

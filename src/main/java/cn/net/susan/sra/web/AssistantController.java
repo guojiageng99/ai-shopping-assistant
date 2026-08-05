@@ -14,4 +14,6 @@ public class AssistantController {
     }
     @PostMapping("/chat") public ResponseEntity<ChatResponse> chat(@Valid @RequestBody ChatRequest request) { return ResponseEntity.ok(new ChatResponse(chatService.chat(request))); }
     @PostMapping("/recommendations") public ResponseEntity<RecommendationResponse> recommend(@RequestBody RecommendationRequest request) { return ResponseEntity.ok(recommendationService.recommend(request)); }
+    @GetMapping("/recommendations/daily") public ResponseEntity<RecommendationResponse> daily() { return ResponseEntity.ok(recommendationService.getDailyPicks()); }
+    @GetMapping("/recommendations/personalized") public ResponseEntity<RecommendationResponse> personalized(@RequestParam(defaultValue = "1") Long userId) { return ResponseEntity.ok(recommendationService.getPersonalized(userId)); }
 }
