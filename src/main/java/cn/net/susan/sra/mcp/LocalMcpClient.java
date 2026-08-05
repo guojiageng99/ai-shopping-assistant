@@ -1,0 +1,3 @@
+package cn.net.susan.sra.mcp;
+import cn.net.susan.sra.domain.ApiResponse;import org.springframework.stereotype.Component;import java.util.*;import java.util.concurrent.ConcurrentHashMap;
+@Component public class LocalMcpClient {private final Map<String,McpServer> servers=new ConcurrentHashMap<>();public LocalMcpClient(List<McpServer> list){list.forEach(s->servers.put(s.serverName(),s));}public ApiResponse<Object> invoke(String server,String tool,Map<String,Object> args){McpServer s=servers.get(server);return s==null?ApiResponse.fail("MCP_SERVER_NOT_FOUND","未找到 MCP 服务："+server):s.invoke(tool,args==null?Map.of():args);}}

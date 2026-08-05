@@ -1,0 +1,3 @@
+package cn.net.susan.sra.mcp;
+import cn.net.susan.sra.domain.*;import cn.net.susan.sra.service.RecommendationService;import org.springframework.stereotype.Component;import java.util.*;
+@Component public class ProductMcpServer implements McpServer {private final RecommendationService service;public ProductMcpServer(RecommendationService service){this.service=service;}public String serverName(){return "product-center";}public ApiResponse<Object> invoke(String tool,Map<String,Object> args){if("getProductRecommendations".equals(tool))return ApiResponse.ok(service.recommend(new RecommendationRequest(String.valueOf(args.getOrDefault("query","")))).items(),"推荐查询成功");return ApiResponse.fail("MCP_TOOL_NOT_FOUND","商品工具不存在："+tool);}}
