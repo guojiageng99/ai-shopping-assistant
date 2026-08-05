@@ -1,0 +1,2 @@
+package cn.net.susan.sra.service;import org.junit.jupiter.api.Test;import org.springframework.ai.document.Document;import java.util.List;import static org.assertj.core.api.Assertions.assertThat;
+class DocumentChunkServiceTest{@Test void splitsLongDocumentsIntoBoundedChunks(){var chunks=new DocumentChunkService().split(List.of(new Document("p","abcdefghijkl")),5,10);assertThat(chunks).hasSize(3);assertThat(chunks.get(0).getText()).isEqualTo("abcde");}}
