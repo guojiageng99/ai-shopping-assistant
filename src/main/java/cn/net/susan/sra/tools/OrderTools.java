@@ -1,0 +1,3 @@
+package cn.net.susan.sra.tools;
+import cn.net.susan.sra.domain.*;import cn.net.susan.sra.service.OrderService;import org.springframework.ai.tool.annotation.Tool;import org.springframework.stereotype.Component;import java.util.List;
+@Component public class OrderTools {private final OrderService service;public OrderTools(OrderService service){this.service=service;}@Tool(description="查询订单列表")public List<OrderSummary> listOrders(){return service.list();}@Tool(description="查询订单详情，参数为订单号")public OrderSummary getOrderDetail(String orderNo){return service.detail(orderNo).orElse(null);}@Tool(description="取消订单，参数为订单号")public OperationResult cancelOrder(String orderNo){return service.cancel(orderNo);}}
