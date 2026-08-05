@@ -12,7 +12,11 @@ public class AssistantController {
     public AssistantController(ShoppingAssistantService chatService, RecommendationService recommendationService) {
         this.chatService = chatService; this.recommendationService = recommendationService;
     }
-    @PostMapping("/chat") public ResponseEntity<ChatResponse> chat(@Valid @RequestBody ChatRequest request) { return ResponseEntity.ok(new ChatResponse(chatService.chat(request))); }
+    @PostMapping("/chat") public ResponseEntity<ChatResponse> chat(@Valid @RequestBody ChatRequest request) {
+        var products = recommendationService.recommend(new RecommendationRequest(request.message())).items();
+        String answer = products.isEmpty() ? chatService.chat(request) : "我为你挑选了以下商品，供你参考：";
+        return ResponseEntity.ok(new ChatResponse(answer, products));
+    }
     @PostMapping("/recommendations") public ResponseEntity<RecommendationResponse> recommend(@RequestBody RecommendationRequest request) { return ResponseEntity.ok(recommendationService.recommend(request)); }
     @GetMapping("/recommendations/daily") public ResponseEntity<RecommendationResponse> daily() { return ResponseEntity.ok(recommendationService.getDailyPicks()); }
     @GetMapping("/recommendations/personalized") public ResponseEntity<RecommendationResponse> personalized(@RequestParam(defaultValue = "1") Long userId) { return ResponseEntity.ok(recommendationService.getPersonalized(userId)); }
